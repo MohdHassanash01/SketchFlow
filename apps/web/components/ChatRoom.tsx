@@ -1,0 +1,19 @@
+import axios from 'axios'
+import React from 'react'
+import { backend_URL } from '../app/config'
+import ChatRoomClient from './ChatRoomClient'
+
+
+async function getChats(roomId: string){
+   const res = await axios.get(`${backend_URL}/chat/${roomId}`)
+   return res.data.messages
+}
+
+export default async  function ChatRoom({id}:{
+    id:string
+}) {
+
+    const messages = await getChats(id)
+
+    return <ChatRoomClient id={id} messages={messages}></ChatRoomClient>
+}
